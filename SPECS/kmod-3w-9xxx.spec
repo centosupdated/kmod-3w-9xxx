@@ -29,7 +29,7 @@
 
 Name:             kmod-%{pkg}
 Version:          4.19
-Release:          2%{?dist}
+Release:          3%{?dist}
 Summary:          3ware 9xxx SATA RAID Controller (%{pkg}) driver
 
 License:          GPLv2
@@ -172,6 +172,9 @@ fi
 
 
 %changelog
+* Thu Aug 19 2021 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.19-3
+- Rebuild for 4.18.0-331.el8
+
 * Wed Aug 11 2021 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.19-2
 - Rebuild for 4.18.0-326.el8
 
