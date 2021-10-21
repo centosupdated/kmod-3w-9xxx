@@ -1,6 +1,6 @@
 %global pkg 3w-9xxx
 
-%global kernel_version 4.18.0-338.el8
+%global kernel_version 4.18.0-348.el8
 
 %global _use_internal_dependency_generator 0
 %global __find_requires /usr/lib/rpm/redhat/find-requires
@@ -19,7 +19,7 @@
 
 Name:             kmod-%{pkg}
 Version:          4.19
-Release:          6%{?dist}
+Release:          7%{?dist}
 Summary:          3ware 9xxx SATA RAID Controller (%{pkg}) driver
 
 License:          GPLv2
@@ -131,6 +131,9 @@ fi
 
 
 %changelog
+* Thu Oct 21 2021 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.19-7
+- Rebuild for 4.18.0-348.el8
+
 * Wed Sep 29 2021 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.19-6
 - Rebuild for 4.18.0-338.el8
 
