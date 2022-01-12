@@ -1,5 +1,7 @@
 %global pkg 3w-9xxx
 
+%global driver_version 4.18.0-80.el8
+
 %global kernel_version 4.18.0-348.el8
 
 %global _use_internal_dependency_generator 0
@@ -18,14 +20,15 @@
 
 
 Name:             kmod-%{pkg}
-Version:          4.19
-Release:          6%{?dist}
+Version:          4.18.0.80
+Release:          1%{?dist}
 Summary:          3ware 9xxx SATA RAID Controller (%{pkg}) driver
 
 License:          GPLv2
 URL:              https://www.kernel.org/
 
-Source0:          %{pkg}-%{version}.tar.xz
+Source0:          %{pkg}-%{driver_version}.tar.xz
+Patch1:           0001-scsi-3ware-fix-return-0-on-the-error-path-of-probe.patch
 
 ExclusiveArch:    x86_64 aarch64
 
@@ -66,7 +69,7 @@ This driver supports 3ware's 9xxx series SATA RAID controller cards:
 
 
 %prep
-%autosetup -p1 -n %{pkg}-%{version}
+%autosetup -p1 -n %{pkg}-%{driver_version}
 
 
 %build
@@ -131,8 +134,6 @@ fi
 
 
 %changelog
-* Tue Nov 09 2021 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.19-6
-- Rebuild for 4.18.0-348.el8
-
-* Tue Sep 28 2021 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.19-5
-- Convert to kABI tracking kmod package (kernel >= 4.18.0-305.7.1.el8_4)
+* Wed Jan 12 2022 Kmods SIG <sig-kmods@centosproject.org> - 4.18.0.80-1
+- Switch to EL kernel source and versioning
+- kABI tracking kmod package (kernel >= 4.18.0-348.el8)
